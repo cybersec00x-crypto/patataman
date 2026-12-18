@@ -1,0 +1,113 @@
+:root{--night:#1e0d2e;--purple:#7b3fc4;--brown:#6b4226;--tan:#d9a066;--cream:#f8ecdd}
+*{box-sizing:border-box;margin:0}
+body{background:var(--night);color:var(--cream);font:400 17px/1.8 Cairo,sans-serif}
+[hidden]{display:none!important}
+main{width:min(920px,100% - 32px);margin:32px auto}
+.buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.btn{font:700 18px Cairo,sans-serif;color:var(--cream);background:transparent;border:3px solid var(--tan);padding:10px 30px;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--purple);border-color:var(--cream)}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.note{margin-top:10px;font-size:15px}
+.about{margin-top:48px;border-inline-start:6px solid var(--purple);padding-inline-start:20px}
+.about h2{color:var(--tan);margin:24px 0 8px;font-size:22px}
+#game{position:fixed;inset:0;background:#0c0614;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;touch-action:none;user-select:none}
+.bar{width:min(100%,960px,140vh);display:flex;justify-content:space-between;align-items:center;padding:0 8px}
+#timer{font:400 32px Lalezar,sans-serif;color:var(--tan)}
+canvas{width:min(100%,960px,140vh);image-rendering:pixelated;border:3px solid var(--purple)}
+.keys{font-size:13px;padding:0 8px;text-align:center}
+.touch{display:none;gap:8px}
+.touch button{width:60px;height:56px;font-size:24px;background:var(--brown);color:var(--cream);border:2px solid var(--tan)}
+@media (pointer:coarse){.touch{display:flex}.keys{display:none}}
+html{scroll-behavior:smooth}
+.stage{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+ background:radial-gradient(circle at var(--moon,78% 22%),#fff 0 46px,#c9a6ff55 48px,transparent 150px),
+ url(assets/stone.png) bottom/107px 105px repeat-x,linear-gradient(115deg,#12061f,#4a2178 55%,#6b4226)}
+nav{position:relative;z-index:2;display:flex;align-items:center;gap:16px;padding:12px 32px;background:#0005}
+.logo{height:44px;image-rendering:pixelated}
+.pill{background:var(--cream);color:var(--night);font-weight:700;padding:2px 22px;border-radius:99px;text-decoration:none}
+.links{margin-left:auto;display:flex;gap:24px}
+.links a{color:var(--cream);text-decoration:none;font-weight:700;font-size:14px}
+.giant{position:absolute;right:6%;bottom:105px;height:min(68vh,58vw);image-rendering:pixelated;filter:drop-shadow(0 0 40px #a35cff);animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(-10px)}}
+.intro{position:relative;padding:6vh 32px 0;align-self:flex-start}
+h1,.big{font:400 clamp(46px,8vw,112px)/1.1 "Alfa Slab One",Lalezar,serif;text-shadow:5px 5px 0 #0007}
+.intro p{font-size:clamp(17px,1.8vw,24px);font-weight:700;line-height:1.5;margin-top:16px}
+.intro .buttons{justify-content:flex-start}
+.intro .btn{border-radius:99px}
+.intro .btn.primary{background:var(--tan);border-color:var(--tan);color:var(--night)}
+.intro .note{font-size:14px;font-weight:400}
+.big{position:absolute;right:32px;bottom:16px}
+@media (max-width:640px){nav{padding:10px 16px}.links{display:none}.intro{padding:32px 16px 0}.giant{height:70vw;right:2%}.big{right:16px}}
+@media (prefers-reduced-motion:reduce){.giant{animation:none}html{scroll-behavior:auto}}
+
+/* ===== مؤشر البطاطس ===== */
+*,.btn,a,button{cursor:url(assets/potato.png) 6 6,auto!important}
+
+/* ===== الأقسام الجديدة ===== */
+.extra{margin-bottom:56px}
+.extra h2{color:var(--tan);font:400 32px "Alfa Slab One",Lalezar,serif;margin-bottom:16px}
+.extra p{margin-bottom:12px}
+.cast,.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.cast article{background:var(--brown);border:3px solid var(--tan);padding:16px;transition:.25s}
+.cast img{height:100px;image-rendering:pixelated;display:block;margin:auto}
+.cast p{font-size:15px}
+.cast article:hover{transform:translateY(-8px);box-shadow:0 0 28px var(--purple)}
+.cast article:hover img{animation:hop .5s infinite alternate}
+.gallery{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+figure{margin:0;overflow:hidden;border:3px solid var(--purple);background:var(--brown)}
+figure img{display:block;width:100%;transition:transform .4s}
+figure:hover img{transform:scale(1.12)}
+figcaption{padding:6px 12px;font-size:14px}
+
+/* ===== أنيميشن ومؤثرات ===== */
+@keyframes hop{to{transform:translateY(-10px)}}
+@keyframes drop{from{opacity:0;transform:translateY(-40px)}}
+@keyframes rise{to{transform:translateY(-100vh);opacity:0}}
+@keyframes pulse{50%{box-shadow:0 0 24px var(--tan)}}
+@keyframes pop{to{transform:translateY(-70px) rotate(360deg);opacity:0}}
+.intro h1,.big{animation:drop .8s ease-out both}
+.intro .btn.primary:not(:disabled){animation:pulse 1.6s infinite}
+#sparks{position:absolute;inset:0;pointer-events:none}
+#sparks i{position:absolute;bottom:0;width:6px;height:6px;background:var(--tan);animation:rise linear infinite}
+.pop{position:fixed;pointer-events:none;width:24px;animation:pop .7s ease-out forwards;z-index:9}
+.reveal.wait{opacity:0;transform:translateY(40px)}
+.reveal{transition:opacity .7s,transform .7s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#sparks,.pop{display:none}}
+/* ===== مفتاح اللغة ===== */
+#lang{position:relative;display:grid;grid-template-columns:44px 44px;flex:none;padding:3px;background:#0006;border:2px solid var(--tan);border-radius:99px;font:700 14px/28px Cairo,sans-serif;color:var(--cream)}
+#lang::before{content:"";position:absolute;top:3px;left:3px;width:44px;height:28px;border-radius:99px;background:var(--cream);transition:transform .35s cubic-bezier(.5,1.6,.4,1)}
+#lang[aria-checked="true"]::before{transform:translateX(44px)}
+#lang span{position:relative;transition:color .35s}
+#lang[aria-checked="false"] span:first-child,#lang[aria-checked="true"] span:last-child{color:var(--night)}
+
+/* ===== فورم الآراء ===== */
+#form{display:grid;gap:12px;margin-bottom:24px}
+#form input,#form textarea{width:100%;font:400 16px Cairo,sans-serif;padding:10px 14px;background:#0005;color:var(--cream);border:2px solid var(--tan)}
+#form textarea{resize:vertical}
+#form .trap{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;clip-path:inset(50%);padding:0;border:0}
+.row{display:flex;justify-content:space-between;align-items:center}
+#list{margin-top:16px}
+#reviews article{overflow-wrap:anywhere}
+
+/* ===== عرض الصفحة والصور ===== */
+main{width:min(1100px,100% - 32px)}
+.gallery{grid-template-columns:minmax(0,1fr);gap:24px}
+figcaption{font-size:18px;padding:10px 16px}
+#list:empty{display:none}
+
+/* ===== حاوية الآراء فقط ===== */
+#reviews{width:100%;padding:clamp(20px,5vw,56px);border-radius:32px;border:3px solid var(--tan);background:linear-gradient(160deg,#4a2178,#24103a 55%,#4d2f1c);box-shadow:0 24px 60px #0009}
+#reviews h2{font-size:clamp(36px,6vw,60px);text-align:start}
+#form{gap:18px}
+#form input,#form textarea{font-size:20px;padding:18px 22px;border-radius:18px}
+#form textarea{min-height:220px}
+#form .btn{font-size:22px;padding:14px 56px;border-radius:99px}
+#reviews .cast{grid-template-columns:minmax(0,1fr);justify-items:stretch;gap:20px}
+#reviews article{width:100%;min-height:0;text-align:start;padding:32px;border:0;border-inline-start:10px solid var(--tan);border-radius:20px;background:#f8ecdd14}
+#reviews article:hover{transform:none}
+html,body{max-width:100%;overflow-x:clip}
+body{min-height:100vh}
+@media (max-width:640px){.stage{--moon:16% 48%}}
+#reviews{margin-top:200px}
