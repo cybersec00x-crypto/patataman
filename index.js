@@ -20,6 +20,14 @@ app.get('/', (req, res) => {
       res.sendStatus(500);
     });
 });
+app.get('/robots.txt',(req,res) =>{
+  res.render('robots.txt');
+});
+app.get('/sitemap',(req,res) =>{
+  res.render('sitemap.xml');
+});
+
+
 
 // جلب الآراء بصيغة JSON للـ fetch
 app.get('/reviews', (req, res) => {
