@@ -49,17 +49,13 @@ h1,.big{font:400 clamp(46px,8vw,112px)/1.1 "Alfa Slab One",Lalezar,serif;text-sh
 .extra{margin-bottom:56px}
 .extra h2{color:var(--tan);font:400 32px "Alfa Slab One",Lalezar,serif;margin-bottom:16px}
 .extra p{margin-bottom:12px}
-.cast,.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
 .cast article{background:var(--brown);border:3px solid var(--tan);padding:16px;transition:.25s}
 .cast img{height:100px;image-rendering:pixelated;display:block;margin:auto}
 .cast p{font-size:15px}
 .cast article:hover{transform:translateY(-8px);box-shadow:0 0 28px var(--purple)}
 .cast article:hover img{animation:hop .5s infinite alternate}
-.gallery{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-figure{margin:0;overflow:hidden;border:3px solid var(--purple);background:var(--brown)}
-figure img{display:block;width:100%;transition:transform .4s}
-figure:hover img{transform:scale(1.12)}
-figcaption{padding:6px 12px;font-size:14px}
+figure{margin:0}
 
 /* ===== أنيميشن ومؤثرات ===== */
 @keyframes hop{to{transform:translateY(-10px)}}
@@ -91,10 +87,8 @@ figcaption{padding:6px 12px;font-size:14px}
 #list{margin-top:16px}
 #reviews article{overflow-wrap:anywhere}
 
-/* ===== عرض الصفحة والصور ===== */
+/* ===== عرض الصفحة ===== */
 main{width:min(1100px,100% - 32px)}
-.gallery{grid-template-columns:minmax(0,1fr);gap:24px}
-figcaption{font-size:18px;padding:10px 16px}
 #list:empty{display:none}
 
 /* ===== حاوية الآراء فقط ===== */
@@ -111,3 +105,42 @@ html,body{max-width:100%;overflow-x:clip}
 body{min-height:100vh}
 @media (max-width:640px){.stage{--moon:16% 48%}}
 #reviews{margin-top:200px}
+
+/* ===== كروت اللاعبين المضيئة (لا تؤثر على الآراء) ===== */
+.cast:not(#list) article{position:relative;text-align:center;padding:24px 16px 20px;border-radius:20px;background:linear-gradient(170deg,#4a2178,var(--brown))}
+.cast:not(#list) article::before{content:"";position:absolute;top:18px;left:50%;width:120px;height:120px;translate:-50% 0;border-radius:50%;background:radial-gradient(circle,#a35cff99,transparent 70%)}
+.cast:not(#list) img{position:relative;height:110px;margin-bottom:12px;filter:drop-shadow(0 6px 0 #0006)}
+.cast:not(#list) h3{display:inline-block;padding:2px 18px;margin-bottom:8px;border-radius:99px;background:var(--tan);color:var(--night);font:400 18px "Alfa Slab One",Lalezar,serif}
+.cast:not(#list) article:hover{transform:translateY(-8px) rotate(-1.5deg);box-shadow:0 0 28px var(--purple)}
+
+/* ===== معرض الصور: جدار بوليرويد ===== */
+.wall{
+  columns:3 250px;column-gap:26px;
+  padding:34px 26px 14px;
+  border:3px solid var(--tan);border-radius:28px;
+  background:
+    radial-gradient(circle at 20% 10%,#a35cff33,transparent 45%),
+    linear-gradient(160deg,#4a2178,#24103a 55%,#4d2f1c);
+  box-shadow:0 20px 50px #0009;
+}
+.wall figure{
+  position:relative;display:inline-block;width:100%;
+  break-inside:avoid;margin:0 0 34px;
+  padding:10px 10px 12px;
+  background:var(--cream);border-radius:4px;
+  box-shadow:0 10px 24px #0008;
+  rotate:-1.6deg;
+  transition:rotate .3s,scale .3s,box-shadow .3s;
+}
+.wall figure:nth-child(even){rotate:1.4deg}
+.wall figure:nth-child(3n){rotate:-.5deg}
+.wall figure:nth-child(5n){rotate:2deg}
+.wall figure::before{
+  content:"";position:absolute;top:-14px;left:50%;width:84px;height:26px;translate:-50% 0;rotate:-3deg;
+  background:#d9a066cc;box-shadow:0 2px 4px #0004;
+}
+.wall figure img{display:block;width:100%;height:auto;border:2px solid #0002}
+.wall figure:not(:has(figcaption)){padding-bottom:34px}
+.wall figcaption{padding:10px 4px 0;color:var(--night);font:400 17px/1.3 Lalezar,Cairo,sans-serif;text-align:center}
+.wall figure:hover{rotate:0deg;scale:1.05;z-index:2;box-shadow:0 18px 40px #000b,0 0 28px var(--purple)}
+@media (max-width:640px){.wall{columns:2 140px;column-gap:16px;padding:28px 14px 6px}.wall figure{margin-bottom:26px;padding:6px 6px 10px}.wall figcaption{font-size:14px}}
