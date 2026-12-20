@@ -1,3 +1,14 @@
 User-agent: *
 Allow: /
 Sitemap: https://patataman.cc.cd/sitemap.xml
+User-agent: GPTBot
+User-agent: CluadeBot
+User-agent: Google-Extended
+User-agent: OAI-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: Claude-SearchBot
+User-agent: ChatGPT-User
